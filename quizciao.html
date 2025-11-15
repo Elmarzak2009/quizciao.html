@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mega Quiz IA per Terza Media</title>
+    <style>
+        /* Stili CSS per un look super colorato e amichevole */
+        :root {
+            /* Palette colori Pop */
+            --primary-color: #ff5e5e; /* Rosso Caramella */
+            --secondary-color: #3b82f6; /* Blu Elettrico */
+            --accent-color: #fddb3a; /* Giallo Sole */
+            --success-color: #10b981; /* Verde Vittoria */
+            --error-color: #ef4444; /* Rosso Errore */
+            --bg-color: #f0f7ff; /* Sfondo Celeste */
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif; /* Font moderno e leggibile */
+            background-image: linear-gradient(45deg, var(--bg-color) 0%, #e8f9f0 100%); /* Sfumatura allegra */
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+
+        #quiz-container {
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 30px; /* Bordi molto arrotondati */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            max-width: 750px;
+            width: 100%;
+            border: 6px solid var(--secondary-color); /* Cornice spessa */
+            transition: all 0.3s;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 35px;
+            text-shadow: 3px 3px 0px var(--accent-color); /* Effetto 3D sul titolo */
+            font-size: 2.5em;
+            letter-spacing: 1px;
+        }
+
+        .question {
+            margin-bottom: 25px;
+            padding: 25px;
+            background-color: #fff8f8; /* Sfondo domanda molto chiaro */
+            border: 1px solid #ffcfd1;
+            border-radius: 20px;
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .question strong {
+            display: block;
+            margin-bottom: 15px;
+            font-size: 1.4em;
+            color: var(--secondary-color);
+        }
+
+        .options label {
+            display: block;
+            margin: 10px 0;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border: 2px solid #ddd;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s, border-color 0.2s;
+            font-weight: 500;
+        }
+
+        .options label:hover {
+            background-color: #ffe8e8;
+            border-color: var(--primary-color);
+        }
+
+        .options input[type="radio"] {
+            margin-right: 10px;
+            transform: scale(1.2);
+        }
+        
+        /* Stile per l'opzione selezionata */
+        .options input[type="radio"]:checked + span {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        button {
+            display: block;
+            width: 100%;
+            padding: 18px;
+            background-color: var(--success-color);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 7px 0 #0d947b; /* Effetto 'Button' */
+            transition: background-color 0.2s, box-shadow 0.1s, transform 0.1s;
+            margin-top: 35px;
+        }
+
+        button:active {
+            box-shadow: 0 3px 0 #0d947b;
+            transform: translateY(4px);
+        }
+
+        #results {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: var(--accent-color);
+            border-radius: 20px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.5em;
+            color: #333;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Feedback Visivo */
+        .correct {
+            background-color: #d1f7e9 !important; /* Verde chiaro corretto */
+            border-color: var(--success-color) !important;
+        }
+
+        .incorrect {
+            background-color: #fee2e2 !important; /* Rosso chiaro sbagliato */
+            border-color: var(--error-color) !important;
+        }
+    </style>
+</head>
+<body>
+
+<div id="quiz-container">
+    <h1>🚀 Quiz Esplosivo sull'IA! 🤖</h1>
+    <div id="quiz">
+        </div>
+    <button id="submit">Controlla le Mie Risposte! 🎉</button>
+    <div id="results"></div>
+</div>
+
+<script>
+    // 10 Domande Semplificate e con Opzioni Sensate
+    const quizQuestions = [
+        {
+            question: "1. Cos'è l'Intelligenza Artificiale (IA)?",
+            options: ["Un tipo di computer che si usa solo per i videogiochi.", "Una macchina che sa imitare il modo di pensare e imparare delle persone.", "Il nome di un robot spaziale famoso.", "Un nuovo modo per cucinare la pizza."],
+            answer: "Una macchina che sa imitare il modo di pensare e imparare delle persone."
+        },
+        {
+            question: "2. Quale di questi oggetti usa l'IA ogni giorno?",
+            options: ["Un vecchio telefono fisso", "L'assistente vocale del tuo smartphone (Siri o Alexa).", "Una gomma da cancellare", "Un termometro per la febbre"],
+            answer: "L'assistente vocale del tuo smartphone (Siri o Alexa)."
+        },
+        {
+            question: "3. Come si chiama il 'cervello' che permette all'IA di imparare dai dati?",
+            options: ["Il motore del robot", "Machine Learning (Apprendimento Automatico)", "Un tipo di batteria ricaricabile", "Il programma di videoscrittura"],
+            answer: "Machine Learning (Apprendimento Automatico)"
+        },
+        {
+            question: "4. Cosa fa un Chatbot come ChatGPT?",
+            options: ["Ti aiuta a dormire meglio.", "Simula una conversazione umana per rispondere a domande o scrivere testi.", "Guida le automobili da solo.", "Misura la temperatura dell'acqua."],
+            answer: "Simula una conversazione umana per rispondere a domande o scrivere testi."
+        },
+        {
+            question: "5. A cosa si ispira la struttura della 'Rete Neurale' di un'IA?",
+            options: ["Alla rete da pesca dei pescatori.", "Ai fili elettrici di un palazzo.", "Alla struttura del cervello umano.", "Alle ragnatele."],
+            answer: "Alla struttura del cervello umano."
+        },
+        {
+            question: "6. Qual è il test inventato per capire se una macchina è intelligente come un essere umano?",
+            options: ["Test della Forza", "Test di Alan Turing", "Test della Memoria", "Test della Velocità"],
+            answer: "Test di Alan Turing"
+        },
+        {
+            question: "7. Se un'IA impara a riconoscere il tuo gatto dalle foto, quale parte dell'IA sta usando?",
+            options: ["La funzione di ascolto (Audio Processing).", "La Visione Artificiale (Computer Vision).", "Il sensore di movimento.", "Il GPS."],
+            answer: "La Visione Artificiale (Computer Vision)."
+        },
+        {
+            question: "8. Cosa deve usare un'IA per diventare brava e precisa in un compito (come fare previsioni)?",
+            options: ["Una sola informazione.", "Tanti dati (informazioni) da studiare.", "Solo l'immaginazione.", "Il telecomando della TV."],
+            answer: "Tanti dati (informazioni) da studiare."
+        },
+        {
+            question: "9. Se l'IA impara 'per tentativi ed errori' (come in un videogioco per trovare il modo migliore di vincere), si chiama:",
+            options: ["Apprendimento per Copia.", "Apprendimento per Ripetizione.", "Apprendimento per Rinforzo.", "Apprendimento per Memoria."],
+            answer: "Apprendimento per Rinforzo."
+        },
+        {
+            question: "10. L'IA è utile in quale di questi campi?",
+            options: ["Nella creazione di nuovi tipi di pneumatici.", "Nella previsione del tempo e nella diagnosi medica.", "Solo nella vendita di scarpe online.", "Solo nella pittura di quadri classici."],
+            answer: "Nella previsione del tempo e nella diagnosi medica."
+        }
+    ];
+
+    const quizDiv = document.getElementById('quiz');
+    const submitButton = document.getElementById('submit');
+    const resultsDiv = document.getElementById('results');
+
+    // Funzione per costruire il quiz
+    function buildQuiz() {
+        quizQuestions.forEach((q, index) => {
+            const questionDiv = document.createElement('div');
+            questionDiv.classList.add('question');
+            questionDiv.innerHTML = `<strong>${q.question}</strong>`;
+            
+            const optionsDiv = document.createElement('div');
+            optionsDiv.classList.add('options');
+
+            q.options.forEach(option => {
+                const label = document.createElement('label');
+                label.innerHTML = `
+                    <input type="radio" name="question${index}" value="${option}">
+                    <span>${option}</span>
+                `;
+                optionsDiv.appendChild(label);
+            });
+
+            questionDiv.appendChild(optionsDiv);
+            quizDiv.appendChild(questionDiv);
+        });
+    }
+
+    // Funzione per mostrare i risultati
+    function showResults() {
+        const answerContainers = quizDiv.querySelectorAll('.options');
+        let numCorrect = 0;
+
+        quizQuestions.forEach((q, index) => {
+            const answerContainer = answerContainers[index];
+            const selector = `input[name=question${index}]:checked`;
+            const userAnswerElement = (answerContainer.querySelector(selector) || {}).value;
+            const questionElement = quizDiv.children[index];
+
+            // Rimuovi le classi precedenti
+            questionElement.classList.remove('correct', 'incorrect');
+            
+            // Controlla la risposta e assegna la classe colorata
+            if (userAnswerElement === q.answer) {
+                numCorrect++;
+                questionElement.classList.add('correct');
+            } else {
+                questionElement.classList.add('incorrect');
+            }
+        });
+
+        // Mostra il risultato finale
+        resultsDiv.innerHTML = `
+            🥳 Risultato Fantastico! 🥳
+            Hai totalizzato ${numCorrect} risposte corrette su ${quizQuestions.length}!
+            Continua così!
+        `;
+    }
+
+    // Costruisci il quiz all'avvio
+    buildQuiz();
+
+    // Aggiungi l'evento al pulsante di invio
+    submitButton.addEventListener('click', showResults);
+</script>
+
+</body>
+</html>
